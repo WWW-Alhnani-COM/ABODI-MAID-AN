@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       email: string;
       display_name: string;
       role: "user" | "admin";
-    }>`
+    }[]>`
       INSERT INTO users (email, display_name, password_hash)
       VALUES (${email}, ${name}, ${passwordHash})
       RETURNING id, email, display_name, role
