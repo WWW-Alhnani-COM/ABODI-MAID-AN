@@ -13,7 +13,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  if (typeof body !== "object" || body === null || Array.isArray(body)) {\n    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });\n  }\n  const input = body as { email?: unknown; password?: unknown };
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
+  const input = body as { email?: unknown; password?: unknown };
   const email = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
   const password = typeof input.password === "string" ? input.password : "";
 
