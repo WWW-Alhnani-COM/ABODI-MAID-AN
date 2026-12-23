@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 
 type Language = "ar" | "en";
 type Mode = "login" | "register" | "forgot";
@@ -72,6 +73,7 @@ export default function LoginPage() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    if (mode === "register" && !name.trim()) return setError(t.required);
     if (!email.trim()) return setError(t.required);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t.invalidEmail);
     if (mode !== "forgot" && password.length < 8) return setError(t.passwordHint);
