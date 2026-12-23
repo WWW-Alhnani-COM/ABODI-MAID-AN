@@ -18,7 +18,7 @@ jobs:
   validate:
     name: Validate application
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,8 +28,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Generate dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: TypeScript check
         run: npm run typecheck
@@ -41,3 +44,11 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_APP_URL: https://example.com
+
+      - name: Upload generated lockfile for repository commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: abodi-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
