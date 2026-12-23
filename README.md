@@ -1,22 +1,35 @@
 # ABODI MAIDAN
 
-منصة ميدان عبودي لإنشاء مواقع تجريبية واختبار واجهات وتجارب الويب.
+منصة ميدان عبودي لإنشاء نماذج مواقع تجريبية واختبار واجهات وتجارب الويب.
 
-## Product direction
-- AI-assisted mock website generation
-- Ready-made templates and visual editing
-- Responsive previews
-- Shareable demo deployments
-- Quick Mockup and Full Simulation modes
-- Isolated project workspaces
-
-## Technology
-- Next.js
+## Tech stack
+- Next.js App Router
+- React
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS v4
 
-## Development
-The initial application scaffold is being prepared on a dedicated feature branch. See the repository Issues and Pull Requests for the implementation workflow.
+## Requirements
+- Node.js 20.9 or newer
+- npm
 
-## Status
-Early development — product requirements and runtime architecture are being finalized.
+## Local development
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Quality checks
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Current scope
+The first milestone establishes the Arabic RTL application shell and product landing page. AI generation, the visual editor, authentication, project isolation, runtime orchestration, and billing are separate milestones.
+
+## Environment
+See `.env.example`. Never commit real secrets.
