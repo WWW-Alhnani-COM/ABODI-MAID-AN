@@ -25,6 +25,11 @@ const copy = {
     googleNotice: "تسجيل الدخول عبر Google سيتاح بعد إعداد مزود المصادقة.",
     recoveryNotice: "نموذج الاستعادة جاهز للربط بخدمة البريد والمصادقة.",
     registerNotice: "نموذج إنشاء الحساب جاهز للربط بخدمة المصادقة.",
+    loginSuccess: "تم تسجيل الدخول بنجاح.",
+    registerSuccess: "تم إنشاء الحساب وتسجيل الدخول بنجاح.",
+    authFailed: "تعذر إتمام العملية. تحقق من البيانات وحاول مرة أخرى.",
+    duplicateEmail: "هذا البريد الإلكتروني مسجل بالفعل.",
+    recoveryUnavailable: "استعادة كلمة المرور غير مفعلة حالياً. لم يتم إرسال أي رسالة.",
     brandLine: "Build. Create. Simulate.", sideTitle: "حوّل أفكارك إلى تجارب قابلة للحياة.",
     sideText: "أنشئ نماذج المواقع، اختبر الواجهات، وشارك أفكارك في مساحة واحدة.",
     secure: "مساحة منظمة لمشاريعك", footer: "© 2026 ABODI MAIDAN. جميع الحقوق محفوظة."
@@ -46,6 +51,11 @@ const copy = {
     googleNotice: "Google sign-in will be available after the authentication provider is configured.",
     recoveryNotice: "The recovery form is ready to connect to the email and authentication service.",
     registerNotice: "The registration form is ready to connect to the authentication service.",
+    loginSuccess: "You are now signed in.",
+    registerSuccess: "Your account was created and you are signed in.",
+    authFailed: "The request could not be completed. Check your details and try again.",
+    duplicateEmail: "An account with this email already exists.",
+    recoveryUnavailable: "Password recovery is not enabled yet. No email was sent.",
     brandLine: "Build. Create. Simulate.", sideTitle: "Turn your ideas into experiences.",
     sideText: "Create website prototypes, test interfaces, and share your ideas in one workspace.",
     secure: "One organized space for your projects", footer: "© 2026 ABODI MAIDAN. All rights reserved."
@@ -62,6 +72,7 @@ export default function LoginPage() {
   const [name, setName] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const t = copy[language];
   const rtl = language === "ar";
 
@@ -71,15 +82,36 @@ export default function LoginPage() {
     setError("");
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setNotice("");
     if (mode === "register" && !name.trim()) return setError(t.required);
     if (!email.trim()) return setError(t.required);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t.invalidEmail);
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return setError(t.invalidEmail);
     if (mode === "register" && password.length < 8) return setError(t.passwordHint);
     if (mode === "register" && password !== confirm) return setError(t.mismatch);
-    setNotice(mode === "login" ? t.localNotice : mode === "register" ? t.registerNotice : t.recoveryNotice);
+    if (mode === "forgot") return setNotice(t.recoveryUnavailable);
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(mode === "login" ? "/api/auth/login" : "/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(mode === "login" ? { email, password } : { name, email, password }),
+      });
+      if (!response.ok) {
+        setError(response.status === 409 ? t.duplicateEmail : t.authFailed);
+        return;
+      }
+      setNotice(mode === "login" ? t.loginSuccess : t.registerSuccess);
+      setPassword("");
+      setConfirm("");
+    } catch {
+      setError(t.authFailed);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const title = mode === "login" ? t.login : mode === "register" ? t.register : t.forgot;
@@ -136,7 +168,7 @@ export default function LoginPage() {
               {mode === "login" && <div className="flex justify-end"><button type="button" onClick={() => changeMode("forgot")} className="text-xs font-semibold text-blue-300 transition hover:text-blue-200">{t.forgotLink}</button></div>}
               {error && <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 px-3 py-2 text-xs text-red-200">{error}</p>}
               {notice && <p role="status" className="rounded-lg border border-blue-400/20 bg-blue-400/10 px-3 py-3 text-xs leading-6 text-blue-100">{notice}</p>}
-              <button type="submit" className="w-full rounded-xl bg-[#147bff] px-4 py-3.5 text-sm font-bold text-white shadow-[0_10px_35px_rgba(20,123,255,.2)] transition hover:bg-[#328dff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">{mode === "login" ? t.loginAction : mode === "register" ? t.registerAction : t.forgotAction}</button>
+              <button type="submit" className="w-full rounded-xl bg-[#147bff] px-4 py-3.5 text-sm font-bold text-white shadow-[0_10px_35px_rgba(20,123,255,.2)] transition hover:bg-[#328dff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-60" disabled={isSubmitting}>{isSubmitting ? "..." : mode === "login" ? t.loginAction : mode === "register" ? t.registerAction : t.forgotAction}</button>
             </form>
 
             <div className="mt-7 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
