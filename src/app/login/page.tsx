@@ -88,7 +88,7 @@ export default function LoginPage() {
     setNotice("");
     if (mode === "register" && !name.trim()) return setError(t.required);
     if (!email.trim()) return setError(t.required);
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return setError(t.invalidEmail);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t.invalidEmail);
     if (mode === "register" && password.length < 8) return setError(t.passwordHint);
     if (mode === "register" && password !== confirm) return setError(t.mismatch);
     if (mode === "forgot") return setNotice(t.recoveryUnavailable);
