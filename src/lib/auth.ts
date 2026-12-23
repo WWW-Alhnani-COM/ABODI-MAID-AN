@@ -73,7 +73,7 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
     email: string;
     display_name: string;
     role: "user" | "admin";
-  }>`
+  }[]>`
     SELECT u.id, u.email, u.display_name, u.role
     FROM sessions s
     JOIN users u ON u.id = s.user_id
