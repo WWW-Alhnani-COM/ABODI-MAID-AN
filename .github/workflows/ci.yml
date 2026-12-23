@@ -8,7 +8,7 @@ on:
     branches: [main, feature/app-foundation]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -27,9 +27,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Generate dependency lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cache: npm
 
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
@@ -44,9 +42,3 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_APP_URL: https://example.com
-
-      - name: Commit generated lockfile
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "build: add npm dependency lockfile"
-          file_pattern: package-lock.json
