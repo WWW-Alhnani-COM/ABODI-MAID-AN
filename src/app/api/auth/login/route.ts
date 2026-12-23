@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       display_name: string;
       role: "user" | "admin";
       password_hash: string;
-    }>`
+    }[]>`
       SELECT id, email, display_name, role, password_hash
       FROM users
       WHERE lower(email) = ${email}
