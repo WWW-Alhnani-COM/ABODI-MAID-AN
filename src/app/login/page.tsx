@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
@@ -90,12 +91,12 @@ export default function LoginPage() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-64 left-1/2 h-[620px] w-[820px] -translate-x-1/2 rounded-full bg-[#147bff]/15 blur-[110px]" />
 
       <header className="relative z-10 mx-auto flex h-20 w-[min(1180px,calc(100%-40px))] items-center justify-between border-b border-white/10">
-        <a href="/" className="flex items-center gap-3" aria-label="ABODI MAIDAN">
+        <Link href="/" className="flex items-center gap-3" aria-label="ABODI MAIDAN">
           <span className="grid size-10 place-items-center rounded-xl bg-[#147bff] text-lg font-black text-white shadow-[0_0_30px_rgba(20,123,255,.3)]">م</span>
           <span><span className="block text-sm font-bold">ميدان عبودي</span><span dir="ltr" className="block text-[10px] tracking-[0.22em] text-slate-400">ABODI MAIDAN</span></span>
-        </a>
+        </Link>
         <div className="flex items-center gap-4">
-          <a href="/" className="hidden text-xs text-slate-400 transition hover:text-white sm:block">{t.back}</a>
+          <Link href="/" className="hidden text-xs text-slate-400 transition hover:text-white sm:block">{t.back}</Link>
           <button type="button" onClick={() => { setLanguage(rtl ? "en" : "ar"); setNotice(""); setError(""); }} className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-blue-400/50 hover:text-white" aria-label="Change language">{rtl ? "EN" : "عربي"}</button>
         </div>
       </header>
