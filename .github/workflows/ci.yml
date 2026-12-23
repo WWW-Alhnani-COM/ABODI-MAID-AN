@@ -8,7 +8,7 @@ on:
     branches: [main, feature/app-foundation]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -45,10 +45,8 @@ jobs:
         env:
           NEXT_PUBLIC_APP_URL: https://example.com
 
-      - name: Upload generated lockfile for repository commit
-        uses: actions/upload-artifact@v4
+      - name: Commit generated lockfile
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          name: abodi-package-lock
-          path: package-lock.json
-          if-no-files-found: error
-          retention-days: 1
+          commit_message: "build: add npm dependency lockfile"
+          file_pattern: package-lock.json
